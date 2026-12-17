@@ -1,0 +1,167 @@
+
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="DISHA - اكتشف أحدث صيحات الملابس الرجالي والحريمي.">
+  <title>DISHA | متجر الأناقة</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  
+<!-- DISHA INTRO SCREEN -->
+<div id="dishaIntro" class="disha-intro">
+  <div class="intro-content">
+
+    <p class="intro-welcome">WELCOME TO</p>
+
+    <div class="disha-letters">
+      <span>D</span>
+      <span>I</span>
+      <span>S</span>
+      <span>H</span>
+      <span>A</span>
+    </div>
+
+    <div class="intro-tagline">
+      <h2>WEAR YOUR STYLE.</h2>
+      <p>DEFINE YOUR IDENTITY.</p>
+    </div>
+
+    <div class="intro-line"></div>
+
+    <p class="intro-bottom">YOUR STYLE. YOUR STORY.</p>
+  </div>
+
+  <button id="skipIntro" class="skip-intro">
+    SKIP INTRO →
+  </button>
+</div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <a class="logo" href="#">DISHA<span>.</span></a>
+
+    <div class="header-actions">
+      <a href="#products" class="shop-btn">تسوق الآن</a>
+
+      <button class="cart-header-btn" type="button"
+        onclick="openCart()">
+        <span>🛒 السلة</span>
+        <span id="cartCount" class="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <span>NEW COLLECTION</span>
+      <h1>اكتشف أناقتك<br>مع DISHA</h1>
+      <p>
+        أحدث صيحات الملابس الرجالي والحريمي
+        بتصميمات تجمع بين الراحة والأناقة.
+      </p>
+      <a href="#products" class="shop-btn">اكتشف المنتجات</a>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <main class="container" id="products">
+
+    <div class="section-heading">
+      <span>DISHA COLLECTION</span>
+      <h2>اكتشف منتجاتنا</h2>
+      <p>اختار المنتج واللون والمقاس المناسب لك.</p>
+    </div>
+
+    <div class="filters">
+      <button type="button" class="active" data-filter="all">الكل</button>
+      <button type="button" data-filter="men">رجالي</button>
+      <button type="button" data-filter="women">حريمي</button>
+    </div>
+
+    <div id="productsGrid" class="products-grid"></div>
+  </main>
+
+  <!-- ADD TO CART MODAL -->
+  <div class="modal" id="orderModal">
+    <div class="modal-box">
+
+      <button class="close" type="button"
+        onclick="closeModal('orderModal')" aria-label="إغلاق">×</button>
+
+      <h2>إضافة المنتج للسلة</h2>
+
+      <div id="orderProductInfo"></div>
+
+      <label for="orderColor">اللون</label>
+      <select id="orderColor"></select>
+
+      <label for="orderSize">المقاس</label>
+      <select id="orderSize"></select>
+
+      <label for="orderQuantity">الكمية</label>
+      <select id="orderQuantity">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+      </select>
+
+      <button class="main-btn" type="button" onclick="addToCart()">
+        أضف إلى السلة 🛒
+      </button>
+    </div>
+  </div>
+
+  <!-- CART MODAL -->
+  <div class="modal" id="cartModal">
+    <div class="modal-box cart-modal-box">
+
+      <button class="close" type="button"
+        onclick="closeModal('cartModal')" aria-label="إغلاق">×</button>
+
+      <h2>سلة مشترياتك 🛒</h2>
+
+      <div id="cartItems"></div>
+
+      <div class="cart-summary">
+        <p>إجمالي عدد القطع:
+          <strong id="cartTotalQuantity">0</strong>
+        </p>
+
+        <p>إجمالي السعر:
+          <strong id="cartTotalPrice">يتم التأكيد عند التواصل</strong>
+        </p>
+      </div>
+
+      <button class="main-btn checkout-btn" type="button"
+        onclick="sendCartWhatsApp()">
+        إتمام الطلب عبر واتساب
+      </button>
+
+      <button class="logout-btn" type="button"
+        onclick="closeModal('cartModal')">
+        متابعة التسوق
+      </button>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <h2>DISHA.</h2>
+    <p>الأناقة تبدأ من هنا.</p>
+    <p>© <span id="currentYear"></span> DISHA Store</p>
+    <small>Designed by NEXORA DIGITAL</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

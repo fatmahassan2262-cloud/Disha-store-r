@@ -1,0 +1,1656 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+
+/* =========================
+   DISHA - GLOBAL
+========================= */
+
+:root {
+  --black: #111111;
+  --dark: #1c1c1c;
+  --gray: #777777;
+  --light: #f6f6f6;
+  --border: #eeeeee;
+  --white: #ffffff;
+  --red: #d92525;
+  --radius: 16px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--white);
+  color: var(--black);
+  direction: rtl;
+}
+
+button,
+input,
+select,
+textarea,
+a {
+  font-family: inherit;
+}
+
+button,
+a {
+  cursor: pointer;
+}
+
+button {
+  transition: .25s ease;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+  height: 76px;
+  padding: 0 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--black);
+  color: var(--white);
+  position: relative;
+  z-index: 5;
+}
+
+.logo {
+  color: var(--white);
+  font-size: 31px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-decoration: none;
+}
+
+.logo span {
+  color: #aaa;
+}
+
+.admin-btn {
+  background: var(--white);
+  color: var(--black);
+  border: none;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-weight: 800;
+}
+
+.admin-btn:hover {
+  background: #dddddd;
+  transform: translateY(-2px);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+  min-height: 490px;
+  display: flex;
+  align-items: center;
+  padding: 65px 9%;
+  color: var(--white);
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0,0,0,.88),
+      rgba(0,0,0,.30)
+    ),
+    url("hero.jpg") center/cover no-repeat;
+}
+
+.hero-content {
+  max-width: 620px;
+}
+
+.hero-content span {
+  color: #cccccc;
+  letter-spacing: 4px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 7vw, 68px);
+  line-height: 1.35;
+  margin: 16px 0;
+  font-weight: 900;
+}
+
+.hero p {
+  color: #dddddd;
+  margin-bottom: 28px;
+  line-height: 2;
+  font-size: 16px;
+}
+
+.shop-btn {
+  display: inline-block;
+  background: var(--white);
+  color: var(--black);
+  padding: 13px 32px;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 800;
+  transition: .3s;
+}
+
+.shop-btn:hover {
+  background: #dddddd;
+  transform: translateY(-3px);
+}
+
+/* =========================
+   PRODUCTS SECTION
+========================= */
+
+.container {
+  padding: 65px 7%;
+}
+
+.container h2 {
+  font-size: 32px;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.container h2::after {
+  content: "";
+  display: block;
+  width: 55px;
+  height: 4px;
+  background: var(--black);
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+/* =========================
+   FILTER BUTTONS
+========================= */
+
+.filters {
+  display: flex;
+  gap: 12px;
+  margin: 30px 0;
+  flex-wrap: wrap;
+}
+
+.filters button {
+  padding: 10px 25px;
+  border: 1px solid #dddddd;
+  background: var(--white);
+  color: var(--black);
+  border-radius: 30px;
+  font-weight: 700;
+  transition: .25s;
+}
+
+.filters button:hover,
+.filters button.active {
+  background: var(--black);
+  color: var(--white);
+  border-color: var(--black);
+}
+
+/* =========================
+   PRODUCT GRID
+========================= */
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(220px, 1fr)
+  );
+  gap: 25px;
+  align-items: stretch;
+}
+
+/* =========================
+   LUXURY PRODUCT CARD
+========================= */
+
+.product {
+  background: var(--white);
+  border: 1px solid #eeeeee;
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.product:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px rgba(0,0,0,.09);
+}
+
+/* Product image area */
+
+.product-image {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #f5f5f3;
+}
+
+.product img {
+  display: block;
+  width: 100%;
+  height: 300px;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  padding: 12px;
+  background: #f5f5f3;
+  transition: transform .45s ease;
+}
+
+.product:hover img {
+  transform: scale(1.045);
+}
+
+/* Discount badge */
+
+.discount-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  background: var(--red);
+  color: var(--white);
+  padding: 6px 13px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* Product information */
+
+.product-info {
+  padding: 18px;
+  text-align: right;
+}
+
+.product-name,
+.product-info h3 {
+  color: var(--black);
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.7;
+  margin-bottom: 5px;
+}
+
+.product-description {
+  color: #777777;
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 8px 0;
+}
+
+/* Price */
+
+.price {
+  font-weight: 800;
+  margin: 12px 0;
+}
+
+.prices {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.current-price {
+  color: var(--black);
+  font-size: 21px;
+  font-weight: 900;
+}
+
+.old-price {
+  color: #999999;
+  text-decoration: line-through;
+  font-size: 14px;
+}
+
+/* Order button */
+
+.order-btn {
+  width: 100%;
+  background: var(--black);
+  color: var(--white);
+  border: 1px solid var(--black);
+  border-radius: 9px;
+  padding: 13px;
+  margin-top: 16px;
+  font-weight: 800;
+  font-size: 15px;
+  transition: .25s;
+}
+
+.order-btn:hover {
+  background: var(--white);
+  color: var(--black);
+}
+
+.order-btn:active {
+  transform: scale(.97);
+}
+
+/* Delete button */
+
+.delete-btn {
+  background: var(--black);
+  color: var(--white);
+  border: 0;
+  padding: 8px 14px;
+  border-radius: 7px;
+  margin-top: 10px;
+  font-weight: 700;
+}
+
+.delete-btn:hover {
+  background: var(--red);
+}
+
+/* =========================
+   MODALS
+========================= */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0,0,0,.72);
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  backdrop-filter: blur(4px);
+}
+
+.modal-box {
+  background: var(--white);
+  width: 100%;
+  max-width: 460px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 28px;
+  border-radius: 18px;
+  position: relative;
+  box-shadow: 0 15px 50px rgba(0,0,0,.2);
+}
+
+.modal-box h2 {
+  margin-bottom: 20px;
+  font-size: 23px;
+  font-weight: 900;
+}
+
+.close {
+  position: absolute;
+  left: 16px;
+  top: 10px;
+  border: 0;
+  background: none;
+  font-size: 29px;
+  color: #555;
+}
+
+.close:hover {
+  color: var(--red);
+}
+
+/* Form fields */
+
+.modal-box input,
+.modal-box select,
+.modal-box textarea {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin: 12px 0;
+  border: 1px solid #dddddd;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  background: #fafafa;
+}
+
+.modal-box input:focus,
+.modal-box select:focus,
+.modal-box textarea:focus {
+  border-color: var(--black);
+  background: var(--white);
+}
+
+.modal-box textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.modal-box label {
+  display: block;
+  font-weight: 700;
+  margin-top: 12px;
+}
+
+/* Main buttons */
+
+.main-btn,
+.logout-btn {
+  width: 100%;
+  padding: 13px;
+  border: 0;
+  border-radius: 9px;
+  margin-top: 10px;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.main-btn {
+  background: var(--black);
+  color: var(--white);
+}
+
+.main-btn:hover {
+  background: #333333;
+}
+
+.logout-btn {
+  background: #eeeeee;
+  color: var(--black);
+}
+
+/* =========================
+   ORDER PRODUCT DETAILS
+========================= */
+
+#orderProductInfo {
+  background: #f5f5f5;
+  padding: 17px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  line-height: 2;
+  border: 1px solid #eeeeee;
+}
+
+#orderProductInfo h3 {
+  font-size: 19px;
+  font-weight: 900;
+  margin-bottom: 5px;
+}
+
+#orderProductInfo p {
+  color: #666666;
+  font-size: 14px;
+}
+
+#orderProductInfo strong {
+  color: var(--black);
+  font-size: 20px;
+}
+
+/* =========================
+   UPLOAD LABEL
+========================= */
+
+.upload-label {
+  display: block;
+  padding: 17px;
+  margin: 12px 0;
+  border: 2px dashed #aaaaaa;
+  border-radius: 11px;
+  text-align: center;
+  cursor: pointer;
+  background: #f8f8f8;
+  transition: .25s;
+}
+
+.upload-label:hover {
+  border-color: var(--black);
+  background: #eeeeee;
+}
+
+.upload-label input {
+  display: block;
+  margin: 12px auto 0;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+  background: var(--black);
+  color: var(--white);
+  text-align: center;
+  padding: 38px 20px;
+}
+
+footer p {
+  color: #aaaaaa;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+
+  .header {
+    height: 68px;
+    padding: 0 5%;
+  }
+
+  .logo {
+    font-size: 26px;
+  }
+
+  .hero {
+    min-height: 370px;
+    padding: 40px 7%;
+    background-position: center;
+  }
+
+  .hero h1 {
+    font-size: 39px;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  .container {
+    padding: 42px 5%;
+  }
+
+  .container h2 {
+    font-size: 26px;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .product {
+    border-radius: 12px;
+  }
+
+  .product img {
+    height: auto;
+    aspect-ratio: 4 / 5;
+    padding: 7px;
+  }
+
+  .product-info {
+    padding: 11px;
+  }
+
+  .product-name,
+  .product-info h3 {
+    font-size: 14px;
+  }
+
+  .product-description {
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  .current-price {
+    font-size: 16px;
+  }
+
+  .old-price {
+    font-size: 12px;
+  }
+
+  .order-btn {
+    padding: 10px 5px;
+    font-size: 12px;
+    margin-top: 10px;
+  }
+
+  .discount-badge {
+    top: 8px;
+    right: 8px;
+    padding: 5px 8px;
+    font-size: 10px;
+  }
+
+  .modal-box {
+    padding: 24px 18px;
+  }
+}
+
+@media (max-width: 350px) {
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product img {
+    max-height: 360px;
+  }
+}
+
+/* =================================
+   DISHA SHOPPING CART DESIGN
+================================= */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cart-header-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #fff;
+  color: #111;
+  border: 1px solid #fff;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.cart-header-btn:hover {
+  background: #ddd;
+}
+
+.cart-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #111;
+  color: #fff;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  font-size: 12px;
+}
+
+/* Cart modal */
+
+.cart-modal-box {
+  max-width: 550px;
+}
+
+.cart-item {
+  display: flex;
+  gap: 14px;
+  padding: 15px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.cart-item img {
+  width: 100px;
+  height: 125px;
+  object-fit: contain;
+  background: #f5f5f3;
+  border-radius: 10px;
+  padding: 5px;
+}
+
+.cart-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cart-item-info h3 {
+  font-size: 16px;
+  font-weight: 900;
+  margin-bottom: 5px;
+}
+
+.cart-item-info p {
+  color: #777;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.cart-item-info label {
+  display: inline-block;
+  font-size: 12px;
+  margin: 5px 5px 5px 0;
+}
+
+.cart-item-info select {
+  display: inline-block;
+  width: auto;
+  min-width: 65px;
+  padding: 7px;
+  margin: 3px 4px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  background: #fff;
+}
+
+.cart-item-price {
+  display: block;
+  margin-top: 7px;
+  font-size: 14px;
+}
+
+.cart-remove-btn {
+  display: block;
+  background: #fff;
+  color: #d92525;
+  border: 1px solid #d92525;
+  padding: 6px 12px;
+  border-radius: 6px;
+  margin-top: 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cart-remove-btn:hover {
+  background: #d92525;
+  color: #fff;
+}
+
+/* Cart summary */
+
+.cart-summary {
+  background: #f5f5f5;
+  border-radius: 12px;
+  padding: 17px;
+  margin-top: 20px;
+  line-height: 2.3;
+}
+
+.cart-summary p {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.cart-summary strong {
+  font-weight: 900;
+}
+
+.checkout-btn {
+  margin-top: 18px;
+}
+
+/* Empty cart */
+
+.empty-cart {
+  text-align: center;
+  padding: 35px 15px;
+}
+
+.empty-cart-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.empty-cart h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.empty-cart p {
+  color: #777;
+  font-size: 14px;
+}
+
+/* Mobile */
+
+@media(max-width: 600px) {
+  .header-actions {
+    gap: 7px;
+  }
+
+  .header-actions .shop-btn {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  .cart-header-btn {
+    padding: 8px 10px;
+    gap: 5px;
+    font-size: 12px;
+  }
+
+  .cart-count {
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
+  }
+
+  .cart-modal-box {
+    padding: 23px 14px;
+  }
+
+  .cart-item {
+    gap: 10px;
+  }
+
+  .cart-item img {
+    width: 83px;
+    height: 110px;
+  }
+
+  .cart-item-info h3 {
+    font-size: 14px;
+  }
+}
+
+/* =========================
+   DISHA LUXURY INTRO
+========================= */
+
+.disha-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background:
+    radial-gradient(ellipse at center, #202020 0%, #090909 65%, #000 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+.disha-intro.hide-intro {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-content {
+  width: 100%;
+  text-align: center;
+  color: white;
+  padding: 20px;
+}
+
+.intro-welcome {
+  font-size: 12px;
+  letter-spacing: 7px;
+  color: #aaa;
+  opacity: 0;
+  animation: welcomeAppear 0.8s ease 0.3s forwards;
+}
+
+/* Letters */
+
+.disha-letters {
+  position: relative;
+  width: 330px;
+  max-width: 90vw;
+  height: 115px;
+  margin: 25px auto;
+}
+
+.disha-letters span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-family: Arial, sans-serif;
+  font-size: 55px;
+  font-weight: 900;
+  opacity: 0;
+  transform:
+    translate(-50%, -50%)
+    translateY(var(--start-y));
+
+  animation: letterMerge 3.5s cubic-bezier(.2,.8,.2,1)
+    var(--delay) forwards;
+}
+
+.disha-letters span:nth-child(1) {
+  --start-y: -95px;
+  --end-x: -120px;
+  --delay: 0.5s;
+  color: #d6a5ff;
+}
+
+.disha-letters span:nth-child(2) {
+  --start-y: -48px;
+  --end-x: -60px;
+  --delay: 0.9s;
+  color: #79c9ff;
+}
+
+.disha-letters span:nth-child(3) {
+  --start-y: 0px;
+  --end-x: 0px;
+  --delay: 1.3s;
+  color: #e7c46a;
+}
+
+.disha-letters span:nth-child(4) {
+  --start-y: 48px;
+  --end-x: 60px;
+  --delay: 1.7s;
+  color: #ff8d9d;
+}
+
+.disha-letters span:nth-child(5) {
+  --start-y: 95px;
+  --end-x: 120px;
+  --delay: 2.1s;
+  color: #a6d8a0;
+}
+
+@keyframes letterMerge {
+  0% {
+    opacity: 0;
+    transform:
+      translate(-50%, -50%)
+      translateY(var(--start-y));
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  55% {
+    opacity: 1;
+    transform:
+      translate(-50%, -50%)
+      translateY(var(--start-y));
+  }
+
+  100% {
+    opacity: 1;
+    transform:
+      translate(-50%, -50%)
+      translateX(var(--end-x));
+  }
+}
+
+/* Tagline */
+
+.intro-tagline {
+  opacity: 0;
+  transform: translateY(15px);
+  animation: taglineAppear 1s ease 4.3s forwards;
+}
+
+.intro-tagline h2 {
+  font-size: clamp(18px, 5vw, 27px);
+  letter-spacing: 3px;
+  font-weight: 600;
+  margin: 10px 0;
+  color: #fff;
+}
+
+.intro-tagline p {
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: #aaa;
+  margin: 10px 0;
+}
+
+.intro-line {
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, white, transparent);
+  margin: 22px auto;
+  animation: lineAppear 1s ease 4.7s forwards;
+}
+
+.intro-bottom {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #777;
+  opacity: 0;
+  animation: welcomeAppear 1s ease 5s forwards;
+}
+
+@keyframes welcomeAppear {
+  to { opacity: 1; }
+}
+
+@keyframes taglineAppear {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lineAppear {
+  to { width: 190px; }
+}
+
+/* Skip button */
+
+.skip-intro {
+  position: absolute;
+  bottom: 35px;
+  right: 25px;
+  border: 1px solid #555;
+  background: transparent;
+  color: #ccc;
+  padding: 11px 17px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.skip-intro:hover {
+  background: white;
+  color: black;
+}
+
+@media(max-width: 400px) {
+  .disha-letters span {
+    font-size: 43px;
+  }
+
+  .disha-letters span:nth-child(1) { --end-x: -100px; }
+  .disha-letters span:nth-child(2) { --end-x: -50px; }
+  .disha-letters span:nth-child(4) { --end-x: 50px; }
+  .disha-letters span:nth-child(5) { --end-x: 100px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  .disha-letters span,
+  .intro-welcome,
+  .intro-tagline,
+  .intro-line,
+  .intro-bottom {
+    animation-duration: 0.01ms;
+    animation-delay: 0ms;
+  }
+}
+
+/* FIX DESKTOP PAGE HEIGHT & FOOTER */
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+main {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+footer,
+.footer {
+  width: 100%;
+  flex-shrink: 0;
+  margin-top: auto;
+}
+
+/* Desktop layout */
+@media (min-width: 768px) {
+  body {
+    min-height: 100vh;
+  }
+
+  main {
+    min-height: 60vh;
+  }
+}
+
+/* Mobile safety */
+@media (max-width: 767px) {
+  body {
+    min-height: 100vh;
+  }
+}
+
+/* =================================
+   DISHA RESPONSIVE TYPOGRAPHY
+================================= */
+
+/* تحسين حجم الخطوط حسب الشاشة */
+html {
+  font-size: clamp(14px, 0.35vw + 12px, 18px);
+}
+
+/* العناوين الرئيسية */
+.hero h1 {
+  font-size: clamp(28px, 3.5vw, 52px);
+}
+
+.section-title {
+  font-size: clamp(23px, 2.2vw, 36px);
+}
+
+/* النصوص */
+.hero p,
+.section-description {
+  font-size: clamp(14px, 1.1vw, 18px);
+  line-height: 1.8;
+}
+
+/* أسماء المنتجات */
+.product-card h3 {
+  font-size: clamp(14px, 1.2vw, 19px);
+}
+
+/* أسعار المنتجات */
+.product-card .price {
+  font-size: clamp(15px, 1.3vw, 20px);
+}
+
+/* الأزرار */
+button,
+.shop-btn {
+  font-size: clamp(13px, 0.9vw, 16px);
+}
+
+/* الكمبيوتر والشاشات الكبيرة */
+@media (min-width: 1200px) {
+  .container {
+    width: min(94%, 1440px);
+    margin-inline: auto;
+  }
+
+  .products-grid {
+    gap: 28px;
+  }
+
+  .hero {
+    padding-top: 90px;
+    padding-bottom: 90px;
+  }
+}
+
+/* الشاشات المتوسطة */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .products-grid {
+    gap: 20px;
+  }
+}
+
+/* الموبايل */
+@media (max-width: 767px) {
+  html {
+    font-size: 14px;
+  }
+
+  .hero {
+    padding-top: 45px;
+    padding-bottom: 45px;
+  }
+
+  .products-grid {
+    gap: 12px;
+  }
+}
+
+/* ==================================
+   DISHA BIG DESKTOP INTRO
+================================== */
+
+@media (min-width: 768px) {
+
+  .intro-content {
+    transform: scale(1.25);
+    width: 100%;
+    max-width: 1100px;
+  }
+
+  .intro-welcome {
+    font-size: 19px;
+    letter-spacing: 11px;
+    margin-bottom: 35px;
+  }
+
+  .disha-letters {
+    width: 550px;
+    height: 170px;
+    margin: 45px auto;
+  }
+
+  .disha-letters span {
+    font-size: 100px;
+    font-weight: 900;
+  }
+
+  .disha-letters span:nth-child(1) {
+    --end-x: -190px;
+  }
+
+  .disha-letters span:nth-child(2) {
+    --end-x: -95px;
+  }
+
+  .disha-letters span:nth-child(3) {
+    --end-x: 0px;
+  }
+
+  .disha-letters span:nth-child(4) {
+    --end-x: 95px;
+  }
+
+  .disha-letters span:nth-child(5) {
+    --end-x: 190px;
+  }
+
+  .intro-tagline h2 {
+    font-size: 38px;
+    letter-spacing: 7px;
+    margin-top: 30px;
+  }
+
+  .intro-tagline p {
+    font-size: 20px;
+    letter-spacing: 8px;
+  }
+
+  .intro-line {
+    margin: 35px auto;
+  }
+
+  .intro-bottom {
+    font-size: 15px;
+    letter-spacing: 7px;
+  }
+
+  .skip-intro {
+    font-size: 14px;
+    padding: 15px 25px;
+    bottom: 45px;
+    right: 45px;
+  }
+}
+
+/* شاشات الكمبيوتر الكبيرة جدًا */
+@media (min-width: 1400px) {
+
+  .intro-content {
+    transform: scale(1.4);
+  }
+
+  .disha-letters span {
+    font-size: 115px;
+  }
+
+  .intro-tagline h2 {
+    font-size: 44px;
+  }
+}
+
+/* =========================================
+   DISHA RESPONSIVE STORE - BIGGER DESIGN
+========================================= */
+
+/* الحاوية الرئيسية */
+@media (min-width: 768px) {
+
+  .container {
+    width: 94%;
+    max-width: 1600px;
+    margin-inline: auto;
+  }
+
+  /* الهيدر */
+  .header {
+    padding: 22px 4%;
+  }
+
+  .logo {
+    font-size: clamp(27px, 2vw, 38px);
+  }
+
+  .shop-btn,
+  .cart-header-btn {
+    font-size: clamp(15px, 1.1vw, 19px);
+    padding: 14px 22px;
+  }
+
+  /* القسم الرئيسي */
+  .hero {
+    padding: clamp(65px, 7vw, 110px) 5%;
+  }
+
+  .hero h1 {
+    font-size: clamp(42px, 4vw, 68px);
+    line-height: 1.3;
+  }
+
+  .hero p {
+    font-size: clamp(18px, 1.5vw, 24px);
+    line-height: 1.9;
+    max-width: 850px;
+  }
+
+  /* عنوان المنتجات */
+  .section-title {
+    font-size: clamp(30px, 2.8vw, 44px);
+  }
+
+  /* الفلاتر */
+  .filter-btn {
+    font-size: clamp(15px, 1.1vw, 19px);
+    padding: 13px 25px;
+  }
+
+  /* شبكة المنتجات */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(clamp(230px, 21vw, 320px), 1fr)
+    );
+    gap: clamp(22px, 2vw, 34px);
+  }
+
+  /* كارت المنتج */
+  .product-card {
+    border-radius: 18px;
+    overflow: hidden;
+  }
+
+  /* صورة المنتج */
+  .product-card img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+  }
+
+  /* تفاصيل المنتج */
+  .product-card h3 {
+    font-size: clamp(19px, 1.5vw, 25px);
+    line-height: 1.5;
+  }
+
+  .product-card p {
+    font-size: clamp(15px, 1.1vw, 19px);
+    line-height: 1.8;
+  }
+
+  .product-card .price {
+    font-size: clamp(19px, 1.5vw, 25px);
+  }
+
+  .product-card button {
+    font-size: clamp(15px, 1.1vw, 19px);
+    padding: 15px 20px;
+  }
+
+  /* المسافات داخل الكروت */
+  .product-card > div {
+    padding: clamp(16px, 1.5vw, 25px);
+  }
+
+  /* الفوتر */
+  footer {
+    padding: 45px 5%;
+    font-size: clamp(14px, 1vw, 18px);
+  }
+}
+
+/* الشاشات الكبيرة */
+@media (min-width: 1400px) {
+
+  .products-grid {
+    gap: 35px;
+  }
+
+  .product-card {
+    border-radius: 22px;
+  }
+
+  .product-card img {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+/* الموبايل: احتفظ بالتصميم الحالي */
+@media (max-width: 767px) {
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* =========================
+   DISHA LUXURY INTRO
+========================= */
+
+.disha-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background:
+    radial-gradient(ellipse at center, #202020 0%, #090909 65%, #000 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+.disha-intro.hide-intro {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-content {
+  width: 100%;
+  text-align: center;
+  color: white;
+  padding: 20px;
+}
+
+.intro-welcome {
+  font-size: 12px;
+  letter-spacing: 7px;
+  color: #aaa;
+  opacity: 0;
+  animation: welcomeAppear 0.8s ease 0.3s forwards;
+}
+
+/* Letters */
+
+.disha-letters {
+  position: relative;
+  width: 330px;
+  max-width: 90vw;
+  height: 115px;
+  margin: 25px auto;
+}
+
+.disha-letters span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-family: Arial, sans-serif;
+  font-size: 55px;
+  font-weight: 900;
+  opacity: 0;
+  transform:
+    translate(-50%, -50%)
+    translateY(var(--start-y));
+
+  animation: letterMerge 3.5s cubic-bezier(.2,.8,.2,1)
+    var(--delay) forwards;
+}
+
+.disha-letters span:nth-child(1) {
+  --start-y: -95px;
+  --end-x: -120px;
+  --delay: 0.5s;
+  color: #d6a5ff;
+}
+
+.disha-letters span:nth-child(2) {
+  --start-y: -48px;
+  --end-x: -60px;
+  --delay: 0.9s;
+  color: #79c9ff;
+}
+
+.disha-letters span:nth-child(3) {
+  --start-y: 0px;
+  --end-x: 0px;
+  --delay: 1.3s;
+  color: #e7c46a;
+}
+
+.disha-letters span:nth-child(4) {
+  --start-y: 48px;
+  --end-x: 60px;
+  --delay: 1.7s;
+  color: #ff8d9d;
+}
+
+.disha-letters span:nth-child(5) {
+  --start-y: 95px;
+  --end-x: 120px;
+  --delay: 2.1s;
+  color: #a6d8a0;
+}
+
+@keyframes letterMerge {
+  0% {
+    opacity: 0;
+    transform:
+      translate(-50%, -50%)
+      translateY(var(--start-y));
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  55% {
+    opacity: 1;
+    transform:
+      translate(-50%, -50%)
+      translateY(var(--start-y));
+  }
+
+  100% {
+    opacity: 1;
+    transform:
+      translate(-50%, -50%)
+      translateX(var(--end-x));
+  }
+}
+
+/* Tagline */
+
+.intro-tagline {
+  opacity: 0;
+  transform: translateY(15px);
+  animation: taglineAppear 1s ease 4.3s forwards;
+}
+
+.intro-tagline h2 {
+  font-size: clamp(18px, 5vw, 27px);
+  letter-spacing: 3px;
+  font-weight: 600;
+  margin: 10px 0;
+  color: #fff;
+}
+
+.intro-tagline p {
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: #aaa;
+  margin: 10px 0;
+}
+
+.intro-line {
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, white, transparent);
+  margin: 22px auto;
+  animation: lineAppear 1s ease 4.7s forwards;
+}
+
+.intro-bottom {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #777;
+  opacity: 0;
+  animation: welcomeAppear 1s ease 5s forwards;
+}
+
+@keyframes welcomeAppear {
+  to { opacity: 1; }
+}
+
+@keyframes taglineAppear {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lineAppear {
+  to { width: 190px; }
+}
+
+/* Skip button */
+
+.skip-intro {
+  position: absolute;
+  bottom: 35px;
+  right: 25px;
+  border: 1px solid #555;
+  background: transparent;
+  color: #ccc;
+  padding: 11px 17px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.skip-intro:hover {
+  background: white;
+  color: black;
+}
+
+@media(max-width: 400px) {
+  .disha-letters span {
+    font-size: 43px;
+  }
+
+  .disha-letters span:nth-child(1) { --end-x: -100px; }
+  .disha-letters span:nth-child(2) { --end-x: -50px; }
+  .disha-letters span:nth-child(4) { --end-x: 50px; }
+  .disha-letters span:nth-child(5) { --end-x: 100px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  .disha-letters span,
+  .intro-welcome,
+  .intro-tagline,
+  .intro-line,
+  .intro-bottom {
+    animation-duration: 0.01ms;
+    animation-delay: 0ms;
+  }
+}
